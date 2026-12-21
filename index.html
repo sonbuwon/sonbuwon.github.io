@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="C# / .NET 기반 SI·SM 경험을 가진 3년차 개발자 손부원의 포트폴리오" />
+  <link rel="icon" href="/favicon_owl.ico" />
+  <link rel="apple-touch-icon" href="/logo192.png" />
+  <title>손부원 포트폴리오</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #111827;
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Apple SD Gothic Neo",
+        "Malgun Gothic", "Noto Sans KR", "Helvetica Neue", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
+    /* Header */
+    .header {
+      margin: 40px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header .logo { font-weight: 700; font-size: 1.875rem; }
+    .header ul { display: flex; }
+    .header li { margin-left: 8px; }
+    .header svg { width: 32px; height: 32px; display: block; transition: opacity .15s; }
+    .header a:hover svg { opacity: .7; }
+
+    /* Card (기존 테마: border + shadow-md + hover:border-green-300) */
+    .card {
+      margin: 20px 0;
+      padding: 12px 16px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+      transition: border-color .15s;
+    }
+    .card:hover { border-color: #86efac; }
+    .card > h1 { font-size: 2.25rem; font-weight: 700; margin-bottom: 8px; }
+    .card h2 { font-size: 1.5rem; font-weight: 600; }
+
+    /* Introduction */
+    .intro { text-align: center; padding: 20px 16px 28px; }
+    .intro img {
+      display: block;
+      width: 288px;
+      height: 288px;
+      max-width: 70vw;
+      max-height: 70vw;
+      margin: 20px auto;
+      border-radius: 9999px;
+      object-fit: cover;
+      outline: 3px solid #e5e7eb;
+      outline-offset: 2px;
+    }
+    .intro .name { font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: .04em; }
+    .intro .role { margin-top: 12px; font-size: 1.125rem; color: #4b5563; }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: .875rem;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+    .summary {
+      margin-top: 24px;
+      text-align: left;
+      color: #374151;
+    }
+    .summary p + p { margin-top: 10px; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .skills-grid > div { margin: 8px 0; }
+    .skills-grid .span-2 { grid-column: span 2 / span 2; }
+
+    /* Experience / Timeline */
+    .timeline { margin-top: 16px; }
+    .item { padding-bottom: 32px; }
+    .item + .item { padding-top: 28px; border-top: 1px solid #f3f4f6; }
+    .item:last-child { padding-bottom: 4px; }
+
+    .company { font-size: .95rem; font-weight: 700; color: #16a34a; letter-spacing: .01em; }
+    .item h3 { margin-top: 2px; font-size: 1.3rem; font-weight: 700; line-height: 1.35; color: #111827; }
+    .info { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; color: #6b7280; font-size: .9rem; }
+    .info span { display: inline-flex; align-items: center; gap: 5px; }
+    .info svg { width: 14px; height: 14px; flex: none; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: .78rem;
+      font-weight: 500;
+      color: #374151;
+      background: #f3f4f6;
+    }
+
+    .item h4 {
+      margin: 20px 0 8px;
+      font-size: .78rem; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase; color: #9ca3af;
+    }
+    .bullets li { position: relative; padding: 3px 0 3px 16px; color: #374151; }
+    .bullets li::before {
+      content: ""; position: absolute; left: 2px; top: .85em;
+      width: 5px; height: 5px; border-radius: 9999px; background: #22c55e;
+    }
+
+    .systems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .systems li {
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      transition: border-color .15s, background .15s;
+    }
+    .systems li:hover { border-color: #86efac; background: #f0fdf4; }
+    .systems strong { display: block; font-size: 1rem; color: #111827; }
+    .systems .stack { display: block; margin-top: 1px; font-size: .78rem; color: #16a34a; font-weight: 500; }
+    .systems p { margin-top: 6px; font-size: .9rem; color: #4b5563; line-height: 1.55; }
+
+    .simple-list li { display: flex; gap: 12px; padding: 4px 0; }
+    .simple-list .date { flex: 0 0 72px; color: #6b7280; }
+    .simple-list .sub { color: #6b7280; font-size: .9rem; }
+
+    /* Contact */
+    .contact-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #f3f4f6; }
+    .copy-btn svg { width: 16px; height: 16px; }
+
+    .link-btn {
+      display: inline-flex;
+      justify-content: center;
+      min-width: 160px;
+      padding: 8px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1.125rem;
+      transition: color .15s;
+    }
+    .link-btn:hover {
+      color: #fff;
+      background-image: linear-gradient(to right, #6366f1, #a855f7, #ec4899);
+    }
+
+    @media (max-width: 768px) {
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-grid .span-2 { grid-column: span 2 / span 2; }
+      .card > h1 { font-size: 1.875rem; }
+      .intro .name { font-size: 1.625rem; }
+      .systems { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">sonbuwon7</div>
+      <ul>
+        <li>
+          <a href="https://github.com/sonbuwon" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+        </li>
+      </ul>
+    </header>
+
+    <!-- Introduction -->
+    <section class="card intro">
+      <img src="Images/profile_git_hub.jpg" alt="profile_image" />
+      <h1 class="name">BUWON SON</h1>
+      <p class="role">C# / .NET Developer</p>
+    </section>
+
+    <!-- Experience -->
+    <section class="card">
+      <h1>Experience</h1>
+
+      <div class="timeline">
+        <div class="item">
+          <p class="company">중외정보기술</p>
+          <h3>병원 EMR 시스템 개발 (SI)</h3>
+          <p class="info"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>2025.12 ~ 재직 중</span></p>
+          <div class="tags">
+            <span class="tag">C#</span><span class="tag">DevExpress WinForm</span><span class="tag">Oracle</span>
+          </div>
+          <h4>주요 역할</h4>
+          <ul class="bullets">
+            <li>DevExpress WinForm 기반 C/S 화면 개발, Grid·Report 컨트롤 활용</li>
+            <li>진료지원(영상의학, 기능검사, 영양실, NIMS 등) 모듈 개발 및 개선</li>
+            <li>Oracle DB 기반 쿼리 작성</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <p class="company">위존</p>
+          <h3>고객사 사내 웹시스템 운영·유지보수 (SM)</h3>
+          <p class="info">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>2023.11 ~ 2025.11 (2년 1개월)</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>고객사 상주 (서산 대산공장)</span>
+          </p>
+          <div class="tags">
+            <span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Vue.js</span>
+            <span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">HTML/CSS</span>
+            <span class="tag">MSSQL</span><span class="tag">Oracle</span><span class="tag">IIS</span>
+            <span class="tag">Firebase</span><span class="tag">Git</span><span class="tag">Sourcetree</span>
+          </div>
+          <h4>담당 시스템 별 주요 역할</h4>
+          <ul class="systems">
+            <li><strong>사내 커뮤니티</strong><span class="stack">C# / Vue.js / Firebase</span>
+              <p>C# 기반 API 개발 및 유지보수, Vue.js 화면 개발, 게시판·결재·알림 등 기능 개선</p></li>
+            <li><strong>주문 관리 시스템</strong><span class="stack">.NET</span>
+              <p>영업 부서 요구사항 기반 주문 등록·조회·출하 등 화면 및 로직 개선, 조회 쿼리 작성 및 성능 개선</p></li>
+            <li><strong>대표 홈페이지</strong><span class="stack">.NET / HTML, CSS</span>
+              <p>콘텐츠 화면 수정 및 개선, 임직원 요구사항 반영</p></li>
+            <li><strong>설비 모니터링 시스템</strong><span class="stack">.NET</span>
+              <p>공장 설비 조회 화면 유지보수 및 장애 대응</p></li>
+          </ul>
+          <h4>공통 업무</h4>
+          <ul class="bullets">
+            <li>현업(영업·생산관리) 정기 미팅으로 요구사항을 정의 및 개선</li>
+            <li>요구사항 기반 테이블 설계, MSSQL·Oracle 쿼리 및 저장 프로시저 작성</li>
+            <li>시스템 장애 원인 분석 및 조치, 재발 방지 처리</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About me -->
+    <section class="card">
+      <h1>About me</h1>
+
+      <div style="margin: 8px 0;">
+        <h2>Education</h2>
+        <ul class="simple-list">
+          <li><span class="date">2023.02</span><span>강원대학교(춘천) 컴퓨터공학과 졸업 <span class="sub">(편입)</span></span></li>
+          <li><span class="date">2014.02</span><span>호계고등학교 졸업</span></li>
+        </ul>
+      </div>
+
+      <div style="margin: 16px 0 8px;">
+        <h2>Certifications</h2>
+        <ul class="simple-list">
+          <li><span class="date">2023.09</span><span>정보처리기사 <span class="sub">한국산업인력공단</span></span></li>
+          <li><span class="date">2020.05</span><span>컴퓨터활용능력 1급 <span class="sub">대한상공회의소</span></span></li>
+          <li><span class="date">2018.11</span><span>네트워크관리사 2급 <span class="sub">한국정보통신자격협회</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="card">
+      <h1>Contact</h1>
+      <div style="margin: 4px 0;">
+        <div class="contact-row">
+          <p><strong>Email:</strong> foflzld3387@gmail.com</p>
+          <button class="copy-btn" type="button" id="copyEmail" aria-label="이메일 주소 복사">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var email = "foflzld3387@gmail.com";
+      var btn = document.getElementById("copyEmail");
+      function done() { alert("이메일 주소가 복사되었습니다."); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = email;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "absolute";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { prompt("이메일 주소", email); }
+        document.body.removeChild(ta);
+      }
+      btn.addEventListener("click", function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(email).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
